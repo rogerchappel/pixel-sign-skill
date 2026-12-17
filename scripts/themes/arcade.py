@@ -111,3 +111,23 @@ def play(i):
     for k, c in enumerate("GAME ON!"): x = text(im, x, 0, c, cols[(k - i // 2) % 6])
     if i % 8 < 6: tiny(im, 11, 10, "LETS PLAY!", GREEN)
     return im
+
+@scene("arcade", "break", 20, [150] * 16 + [350] * 4)
+def coffee(i):
+    """Robot recharging on coffee."""
+    im, d = canvas()
+    tiny(im, 3, 0, "COFFEE BREAK", YELLOW)
+    bitmap(im, 1, 8 - (i >= 16 and i % 2), BOT[0], PAL)
+    d.rectangle((12, 9, 37, 14), outline=WHITE)
+    for k in range(min(8, i // 2 + 1)):
+        d.rectangle((14 + k * 3, 11, 14 + k * 3 + 1, 12), fill=mix(RED, GREEN, k / 7))
+    mug(im, d, 41, 9, i, WHITE, (120, 60, 20))
+    return im
+
+def mug(im, d, x, y, i, china, coffee):
+    """Small mug, 10 wide and 6 tall, with three pixels of steam above it."""
+    d.rectangle((x, y, x + 6, y + 5), fill=china); d.line((x + 1, y, x + 5, y), fill=coffee)
+    d.line((x + 7, y + 1, x + 8, y + 1), fill=china); d.line((x + 9, y + 2, x + 9, y + 3), fill=china); d.line((x + 7, y + 4, x + 8, y + 4), fill=china)
+    for k in range(2):
+        sway = (i // 2 + k) % 2
+        im.putpixel((x + 2 + k * 2 + sway, y - 2), (130, 130, 150)); im.putpixel((x + 3 + k * 2 - sway, y - 3), (80, 80, 95))

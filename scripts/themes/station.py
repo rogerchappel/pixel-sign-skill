@@ -9,6 +9,7 @@ BOARD = {  # what's running, its status, status colour
     "focus": ("FOCUS", "QUIET COACH", ORANGE),
     "working": ("WORK EXPRESS", "ON TIME", BLUE),
     "mummy-only": ("MUMMY ONLY", "NOW BOARDING", PINK),
+    "break": ("COFFEE STOP", "BACK SOON", (90, 220, 255)),
     "almost-playtime": ("PLAYTIME", "ARRIVING", YELLOW),
     "playtime": ("PLAYTIME", "ALL ABOARD!", GREEN),
 }

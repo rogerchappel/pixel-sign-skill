@@ -38,7 +38,7 @@ Themes: `arcade` (default), `vintage`, `station`, `classic`.
 
 Each sign has an 8-bit jingle, played on your computer because the clock's stock firmware has no way to receive sounds. `sign.py sound off` mutes them.
 
-Signs: `recording`, `meeting`, `focus`, `working`, `mummy-only`, `almost-playtime`, `playtime`.
+Signs: `recording`, `meeting`, `focus`, `working`, `break`, `mummy-only`, `almost-playtime`, `playtime`.
 
 On a Mac, if the clock can't be reached, allow your terminal under System Settings > Privacy & Security > Local Network.
 
