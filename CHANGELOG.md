@@ -6,6 +6,7 @@ This project follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) an
 
 ### Added
 
+- `dial` command, which puts signs on the clock's own dial.
 - Support for the Ulanzi TC002 on its own firmware.
 - Seven signs in four themes: arcade, vintage, station and classic.
 - Two-stage signs that alternate, such as focus and mummy only.
