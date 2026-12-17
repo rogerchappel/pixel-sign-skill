@@ -13,6 +13,7 @@ Supports one display so far: the Ulanzi TC002, a 52x16 clock, on its own firmwar
 python3 scripts/sign.py show recording
 python3 scripts/sign.py show focus mummy-only   # alternates: busy, but Mum can come in
 python3 scripts/sign.py countdown 20            # minutes left, then the playtime sign
+python3 scripts/sign.py message "HAPPY BIRTHDAY NAN"   # their own words, in the theme's look
 python3 scripts/sign.py text "BACK AT 3" --color "#FFD200"
 python3 scripts/sign.py clear
 ```
@@ -28,7 +29,11 @@ python3 scripts/sign.py clear
 | nearly finished | `almost-playtime` |
 | finished | `playtime` |
 
-`list` prints every sign, including the user's own. `text` fits about 8 characters and does not scroll, so anything longer should become a graphic.
+Holiday signs, in every theme: `christmas`, `easter`, `thanksgiving`, `halloween`. They aren't on the dial.
+
+`list` prints every sign, including the user's own.
+
+For the user's own words, use `message`. It needs Pillow, splits long messages over up to five screens of two lines, and takes `--theme`. Shorter is better: each screen is up for 3 seconds. It stops with a reason if a word is too long for the theme or has characters it can't draw. `--save nan` keeps it as a sign, so `show nan` or `show christmas nan` works later. `text` works without Pillow, but fits about 8 characters and doesn't scroll.
 
 Any signs can be mixed in `show`. Two is the sensible limit, since each part is on screen for about 3 seconds and people need to read it walking past. Mixing anything other than a busy sign with `mummy-only` needs Pillow.
 

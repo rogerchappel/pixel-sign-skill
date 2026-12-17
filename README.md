@@ -26,7 +26,8 @@ python3 scripts/sign.py show recording
 python3 scripts/sign.py show focus mummy-only
 python3 scripts/sign.py countdown 20
 python3 scripts/sign.py theme station
-python3 scripts/sign.py text "BACK AT 3" --color "#FFD200"
+python3 scripts/sign.py show christmas
+python3 scripts/sign.py message "HAPPY BIRTHDAY NAN"
 python3 scripts/sign.py clear
 ```
 
@@ -39,6 +40,24 @@ Themes: `arcade` (default), `vintage`, `station`, `classic`.
 Each sign has an 8-bit jingle, played on your computer because the clock's stock firmware has no way to receive sounds. `sign.py sound off` mutes them.
 
 Signs: `recording`, `meeting`, `focus`, `working`, `break`, `mummy-only`, `almost-playtime`, `playtime`.
+
+Holiday signs, in every theme: `christmas`, `easter`, `thanksgiving`, `halloween`.
+
+![Holiday signs in each theme](docs/holidays.png)
+
+## Write your own message
+
+```bash
+pip install pillow
+python3 scripts/sign.py message "HAPPY BIRTHDAY NAN"
+python3 scripts/sign.py message "BACK AT 3, MUM & DAD" --theme station
+python3 scripts/sign.py message "HAPPY BIRTHDAY NAN" --save nan
+python3 scripts/sign.py show christmas nan
+```
+
+It's drawn in the look of the theme, and longer messages are split over up to five screens. `--save` keeps it as a sign you can show again or pair with another.
+
+Without Pillow, `sign.py text "BACK AT 3" --color "#FFD200"` shows about 8 plain characters.
 
 On a Mac, if the clock can't be reached, allow your terminal under System Settings > Privacy & Security > Local Network.
 
