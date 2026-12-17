@@ -49,7 +49,7 @@ class T(unittest.TestCase):
         return subprocess.run([sys.executable, SIGN, *pre, *a], capture_output=True, text=True, env=env)
     def test_every_sign_shows_and_fits(self):
         from PIL import Image
-        names = self.run_("list").stdout.split(); self.assertEqual(len(names), 8)
+        names = self.run_("list").stdout.split(); self.assertEqual(len(names), 12)
         sets = [[n] for n in names] + [["focus", "mummy-only"], ["working", "almost-playtime"], ["break", "mummy-only"]]
         for theme in ("vintage", "station", "arcade", "classic"):
             for n in sets:
@@ -61,6 +61,21 @@ class T(unittest.TestCase):
     def test_text_is_capitals(self):
         self.assertEqual(self.run_("text", "back at 3").returncode, 0)
         self.assertEqual(self.s.apps["doorsign"]["text"][0]["content"], "BACK AT 3")
+    def test_message(self):
+        from PIL import Image
+        for theme in ("vintage", "station", "arcade", "classic"):
+            for words in ("Hi", "Mum & Dad\u2019s 1st, yes: 2-3 ok?!", "DOGS ONLY " * 5):
+                r = self.run_("message", words, "--theme", theme); self.assertEqual(r.returncode, 0, r.stderr)
+                im = Image.open(io.BytesIO(base64.b64decode(self.s.apps["doorsign"]["image"][0]["data"].split(",")[1])))
+                self.assertEqual(im.size, (52, 16)); self.assertLessEqual(im.n_frames, 50)
+        for words in ("", "caf\u00e9", "CONGRATULATIONS", "WORD " * 60):
+            r = self.run_("message", words); self.assertEqual(r.returncode, 1); self.assertTrue(r.stderr.startswith("error:"), r.stderr)
+    def test_saved_message_is_a_sign(self):
+        self.assertEqual(self.run_("message", "HI NAN", "--save", "nan").returncode, 0)
+        self.assertIn("nan", self.run_("list").stdout.split())
+        self.assertEqual(self.run_("show", "christmas", "nan").returncode, 0)
+        for name in ("recording", "../oops", "a+b"):
+            self.assertEqual(self.run_("message", "HI", "--save", name).returncode, 1, name)
     def test_bad_input(self):
         self.assertIn("no sign called", self.run_("show", "nope").stderr)
         self.assertNotEqual(self.run_("text", "caf\u00e9").returncode, 0)

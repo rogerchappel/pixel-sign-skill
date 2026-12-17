@@ -54,6 +54,14 @@ SOUNDS = {
     "break": (.1, [(.4, run("G5 E5 C5", 1.4, T) + [("-", 4.4, T)] + run("E5 G5", 1.6, T)), (.13, [("-", 4.4, Z), ("A5>E6", 4, Z)])]),
     # hurry-up pulse climbing but not finishing
     "almost-playtime": (.085, [(.4, run("C5 - C5 - D5 - D5 - E5 - E5 - F5 G5 A5 B5", 1, S)), (.4, run("C3 - - - D3 - - - E3 - - - F3 - G3 -", 1, T))]),
+    # sleigh bells trotting under a little rising tune
+    "christmas": (.1, [(.35, run("E5 G5 C6 B5 G5 A5 F5 D5 G5", 1.4, N) + [("C6", 3, N)]), (.14, run("C8 - C8 C8 - C8 C8 - C8 C8 - C8", 1.2, Z))]),
+    # three hops, each higher, then an egg found
+    "easter": (.09, [(.45, run("C5>G5 - D5>A5 - E5>B5 -", 1.5, T) + [("G5", 1, S), ("C6", 1, S), ("E6", 3, S)])]),
+    # a warm, slow chord, then a contented gobble
+    "thanksgiving": (.11, [(.4, [("F4", 2, T), ("A4", 2, T), ("C5", 4, T)] + run("D5>A4 D5>A4 D5>A4 F4", .8, N)), (.35, [("F3", 8, T)])]),
+    # creaking door, then a ghost sliding up and down
+    "halloween": (.12, [(.4, [("A3>D#4", 3, N), ("-", 1, T), ("E4>C5", 4, T), ("C5>D#4", 5, T)]), (.3, [("-", 4, T), ("A2", 4, T), ("G#2", 5, T)])]),
     # level-complete fanfare
     "playtime": (.095, [(.38, run("G4 C5 E5 G5", 1, S) + [("-", .5, S)] + run("A5 F5 A5", 1, S) + [("-", .5, S)] + run("B5 D6", 1, S) + [("E6", 4, S)]),
                         (.22, run("E4 G4 C5 E5", 1, N) + [("-", .5, N)] + run("F5 C5 F5", 1, N) + [("-", .5, N)] + run("G5 B5", 1, N) + [("C6", 4, N)]),
