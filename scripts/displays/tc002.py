@@ -9,6 +9,7 @@ NAME = "Ulanzi TC002"
 SIZE = (52, 16)
 IP_HINT = "the IP is on Ulanzi Studio's device page"
 APP = "doorsign"     # one reusable slot, so signs replace each other rather than piling up
+PAGE = "sign-"       # prefix for the pages loaded onto the dial
 
 def die(msg):
     sys.exit("error: " + msg)
@@ -61,12 +62,31 @@ def describe(ip):
     b = _call(ip, "/getBase"); b = b.get("data", b)
     return f"{NAME} at {ip}, firmware {b.get('appVer')}"
 
-def show_image(ip, raw):
+def _image(raw):
     kind = "gif" if raw[:3] == b"GIF" else "png" if raw[:4] == b"\x89PNG" else die("must be a GIF or PNG")
     b64 = base64.b64encode(raw).decode()
     if len(b64) > 60000:
         die("that image is too big for the clock (60 KB limit once encoded)")
-    _put_up(ip, {"image": [{"data": f"data:image/{kind};base64,{b64}", "position": [0, 0]}]})
+    return {"image": [{"data": f"data:image/{kind};base64,{b64}", "position": [0, 0]}]}
+
+def show_image(ip, raw):
+    _put_up(ip, _image(raw))
+
+def clear_pages(ip):
+    """Remove the pages load_pages added. Returns how many there were."""
+    pages = [n for n in _call(ip, "/api/customList").get("apps", []) if n.startswith(PAGE)]
+    for n in pages:
+        _call(ip, f"/api/custom?name={n}", {})
+    return len(pages)
+
+def load_pages(ip, pages):
+    """Give each image its own page, so turning the dial steps through them. {name: image}"""
+    bodies = {PAGE + n: _image(raw) for n, raw in pages.items()}    # check them all before changing anything
+    clear_pages(ip)
+    for n, body in bodies.items():
+        _call(ip, f"/api/custom?name={n}", body)
+    time.sleep(0.4)
+    _call(ip, f"/api/switchDiyApp?name={next(iter(bodies))}", {})
 
 def show_text(ip, msg, color):
     msg = msg.upper()            # the clock's font is missing some lowercase letters

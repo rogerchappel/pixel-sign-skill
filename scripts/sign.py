@@ -8,6 +8,8 @@
   sign.py show recording           put a sign up (name, or path to a GIF/PNG)
   sign.py show focus mummy-only    two-stage sign that alternates between them
   sign.py countdown 20             minutes left and a shrinking bar, then "playtime"
+  sign.py dial                     put arcade and vintage signs on the display's own dial
+  sign.py dial station             choose the themes; "dial off" removes them
   sign.py sound off                mute the jingles (on, off, or a volume from 1 to 100)
   sign.py text "BACK AT 3" --color "#FFD200"
   sign.py clear                    take the sign down
@@ -71,6 +73,21 @@ def find(a):
 
 def setup(a):
     print(display.describe(a.address)); remember(ip=a.address); print("remembered", a.address)
+
+DIAL = ("recording", "meeting", "focus", "focus+mummy-only", "working", "mummy-only", "almost-playtime", "playtime")
+
+def dial(a):
+    if a.themes == ["off"]:
+        print("removed", display.clear_pages(address(a)), "signs from the dial"); return
+    pages = {}
+    for t in a.themes or ["arcade", "vintage"]:
+        have = signs(t)
+        for n in DIAL:
+            with open(have[n], "rb") as f:
+                pages[f"{t}-{n}".replace("+", "-")] = f.read()
+    ip = address(a)
+    display.load_pages(ip, pages); warn_if_cycling(ip)
+    print(f"loaded {len(pages)} signs; turn the dial to step through them")
 
 def warn_if_cycling(ip):
     speed = display.cycling(ip)
@@ -192,6 +209,7 @@ def main():
     s.add_argument("--quiet", action="store_true")
     s.add_argument("--then", default="playtime", help="sign to show at the end, or 'none'"); s.set_defaults(fn=countdown)
     s = sub.add_parser("theme"); s.add_argument("name", nargs="?"); s.set_defaults(fn=theme)
+    s = sub.add_parser("dial"); s.add_argument("themes", nargs="*"); s.set_defaults(fn=dial)
     s = sub.add_parser("sound"); s.add_argument("level", nargs="?"); s.set_defaults(fn=sound)
     t = sub.add_parser("text"); t.add_argument("message"); t.add_argument("--color", default="#FFFFFF"); t.set_defaults(fn=text)
     for n, fn in (("clear", clear), ("hold", hold), ("status", status)):
