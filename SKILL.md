@@ -44,6 +44,12 @@ A new sign replaces the old one. Signs other than `countdown` stay up until chan
 - `arcade` (default): sleeping beast, robot runner, loading bar
 - `classic`: plain icon and big words; suggest it if the others are hard to read from a distance
 
+## The display's own dial
+
+`python3 scripts/sign.py dial` loads the arcade and vintage signs as pages, so the user can change the sign by turning the dial on the clock. Name themes to choose them, such as `dial station`. `dial off` removes them.
+
+The clock doesn't report dial turns. After someone uses it, this computer doesn't know which sign is up, so don't claim to.
+
 ## Sounds
 
 Each sign plays a short 8-bit jingle on the computer running the command, through whatever output it is using. The clock's own firmware can't be sent sounds, so don't promise it will come from the clock.

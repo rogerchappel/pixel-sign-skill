@@ -34,6 +34,8 @@ Naming two signs alternates between them. `countdown` shows the minutes left wit
 
 Themes: `arcade` (default), `vintage`, `station`, `classic`.
 
+`sign.py dial` puts the signs on the clock's own dial, so anyone can change them without a computer. `sign.py dial off` removes them.
+
 Each sign has an 8-bit jingle, played on your computer because the clock's stock firmware has no way to receive sounds. `sign.py sound off` mutes them.
 
 Signs: `recording`, `meeting`, `focus`, `working`, `mummy-only`, `almost-playtime`, `playtime`.
