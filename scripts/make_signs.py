@@ -51,5 +51,5 @@ if __name__ == "__main__":
             print(f"{t}/{n}: {os.path.getsize(path)} bytes")
         if not a.names and not a.out:        # ready-made "busy, but Mum can come in" pairs
             d = os.path.join(HERE, "..", "assets", "signs", t)
-            for n in ("recording", "meeting", "focus", "working"):
+            for n in ("recording", "meeting", "focus", "working", "break"):
                 combine([os.path.join(d, x + ".gif") for x in (n, "mummy-only")], os.path.join(d, n + "+mummy-only.gif"))

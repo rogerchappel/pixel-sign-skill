@@ -118,3 +118,18 @@ def play(i):
         bitmap(im, x, y, [".##", ".#.", ".#.", "##.", "##."], {"#": c})
     text(im, 26, 0, "LETS", CREAM); text(im, 25, 9, "PLAY", GREEN)
     return im
+
+@scene("vintage", "break", 16, 140)
+def coffee(i):
+    """Diner cup on a saucer, steam curling up."""
+    im, d = canvas()
+    d.rectangle((2, 7, 11, 11), fill=CREAM); d.line((3, 12, 10, 12), fill=CREAM); d.line((4, 13, 9, 13), fill=CREAM)
+    d.line((3, 7, 10, 7), fill=(110, 50, 10)); d.line((2, 9, 11, 9), fill=(200, 30, 10))     # coffee, red stripe
+    d.line((12, 8, 13, 8), fill=CREAM); d.line((14, 9, 14, 10), fill=CREAM); d.line((12, 11, 13, 11), fill=CREAM)
+    d.line((0, 14, 13, 14), fill=BRASS); d.line((2, 15, 11, 15), fill=BROWN)
+    for k, x in enumerate((4, 8)):
+        for y in range(6):
+            wave = round(math.sin(i / 16 * 2 * math.pi + y * 1.1 + k * 2))
+            im.putpixel((x + wave, 5 - y), shade((170, 150, 130), 1 - y * .15))
+    text(im, 20, 0, "COFFEE", AMBER); text(im, 23, 9, "BREAK", CREAM)
+    return im

@@ -23,6 +23,7 @@ python3 scripts/sign.py clear
 | on a call | `meeting` |
 | concentrating | `focus` |
 | working, interruptible if needed | `working` |
+| having a short break | `break` |
 | happy to see Mum and nobody else | `mummy-only` |
 | nearly finished | `almost-playtime` |
 | finished | `playtime` |

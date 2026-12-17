@@ -49,8 +49,8 @@ class T(unittest.TestCase):
         return subprocess.run([sys.executable, SIGN, *pre, *a], capture_output=True, text=True, env=env)
     def test_every_sign_shows_and_fits(self):
         from PIL import Image
-        names = self.run_("list").stdout.split(); self.assertEqual(len(names), 7)
-        sets = [[n] for n in names] + [["focus", "mummy-only"], ["working", "almost-playtime"]]
+        names = self.run_("list").stdout.split(); self.assertEqual(len(names), 8)
+        sets = [[n] for n in names] + [["focus", "mummy-only"], ["working", "almost-playtime"], ["break", "mummy-only"]]
         for theme in ("vintage", "station", "arcade", "classic"):
             for n in sets:
                 r = self.run_("show", *n, "--theme", theme); self.assertEqual(r.returncode, 0, r.stderr)
@@ -68,10 +68,10 @@ class T(unittest.TestCase):
     def test_dial_replaces_only_its_own_pages(self):
         self.s.apps = {"someone-elses": {}, "sign-old": {}}
         r = self.run_("dial"); self.assertEqual(r.returncode, 0, r.stderr)
-        self.assertEqual(len(self.s.apps), 17); self.assertNotIn("sign-old", self.s.apps)
+        self.assertEqual(len(self.s.apps), 19); self.assertNotIn("sign-old", self.s.apps)
         self.assertEqual(self.s.front, "sign-arcade-recording")
-        self.run_("dial", "station"); self.assertEqual(len(self.s.apps), 9)
-        self.assertNotEqual(self.run_("dial", "nope").returncode, 0); self.assertEqual(len(self.s.apps), 9)
+        self.run_("dial", "station"); self.assertEqual(len(self.s.apps), 10)
+        self.assertNotEqual(self.run_("dial", "nope").returncode, 0); self.assertEqual(len(self.s.apps), 10)
         self.run_("dial", "off"); self.assertEqual(list(self.s.apps), ["someone-elses"])
     def test_clear(self):
         self.run_("show", "focus"); self.assertEqual(self.run_("clear").returncode, 0)

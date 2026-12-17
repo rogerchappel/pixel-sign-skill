@@ -74,7 +74,7 @@ def find(a):
 def setup(a):
     print(display.describe(a.address)); remember(ip=a.address); print("remembered", a.address)
 
-DIAL = ("recording", "meeting", "focus", "focus+mummy-only", "working", "mummy-only", "almost-playtime", "playtime")
+DIAL = ("recording", "meeting", "focus", "focus+mummy-only", "working", "break", "mummy-only", "almost-playtime", "playtime")
 
 def dial(a):
     if a.themes == ["off"]:
