@@ -65,6 +65,14 @@ class T(unittest.TestCase):
         self.assertIn("no sign called", self.run_("show", "nope").stderr)
         self.assertNotEqual(self.run_("text", "caf\u00e9").returncode, 0)
         self.assertIn("no display address", self.run_("status", ip=False).stderr)
+    def test_dial_replaces_only_its_own_pages(self):
+        self.s.apps = {"someone-elses": {}, "sign-old": {}}
+        r = self.run_("dial"); self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertEqual(len(self.s.apps), 17); self.assertNotIn("sign-old", self.s.apps)
+        self.assertEqual(self.s.front, "sign-arcade-recording")
+        self.run_("dial", "station"); self.assertEqual(len(self.s.apps), 9)
+        self.assertNotEqual(self.run_("dial", "nope").returncode, 0); self.assertEqual(len(self.s.apps), 9)
+        self.run_("dial", "off"); self.assertEqual(list(self.s.apps), ["someone-elses"])
     def test_clear(self):
         self.run_("show", "focus"); self.assertEqual(self.run_("clear").returncode, 0)
         self.assertEqual(self.s.apps, {}); self.assertEqual(self.s.front, {"type": "tools", "index": 1})
