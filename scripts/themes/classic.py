@@ -89,3 +89,15 @@ def play(i):
         x = text(im, x, 0, c, rb[(k - i // 2) % 6])
     text(im, 15 + (37 - width("TIME!")) // 2, 9, "TIME!", GREEN)
     return im
+
+@scene("classic", "break", 12, 160)
+def coffee(i):
+    im, d = canvas()
+    mugc = (70, 190, 255)
+    d.rectangle((1, 6, 9, 14), fill=mugc); d.line((2, 6, 8, 6), fill=(120, 60, 20))
+    d.line((10, 8, 12, 8), fill=mugc); d.line((12, 9, 12, 11), fill=mugc); d.line((10, 12, 12, 12), fill=mugc)
+    for k, x in enumerate((3, 6)):
+        for y in range(4):
+            im.putpixel((x + ((i // 2 + y + k) % 4 < 2), 4 - y), (150, 150, 160))
+    lines(im, "BREAK", "TIME", mugc, WHITE)
+    return im
