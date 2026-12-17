@@ -131,3 +131,60 @@ def mug(im, d, x, y, i, china, coffee):
     for k in range(2):
         sway = (i // 2 + k) % 2
         im.putpixel((x + 2 + k * 2 + sway, y - 2), (130, 130, 150)); im.putpixel((x + 3 + k * 2 - sway, y - 3), (80, 80, 95))
+
+HAT = ["....w...", "...rr...", "..rrrr..", ".wwwwww."]
+GIFT = ["y.y", "ryr", "yyy", "ryr"]
+@scene("arcade", "christmas", 16, 130)
+def christmas(i):
+    """Robot in a party hat, catching a present in the snow."""
+    im, d = canvas()
+    for k in range(9): im.putpixel(((k * 17 + 5 + (i // 4 + k) % 2) % 52, (k * 5 + i) % 16), (90, 100, 130))
+    d.rectangle((0, 0, 8, 15), fill=SKY); d.rectangle((14, 0, 51, 14), fill=SKY)
+    d.line((0, 15, 51, 15), fill=WHITE)
+    bitmap(im, 0, 9, BOT[i // 4 % 2][2:], PAL); bitmap(im, 0, 5, HAT, PAL)
+    if i < 12: bitmap(im, 10, i - 3, GIFT, PAL)
+    else: tiny(im, 9, 6 - (i - 12) // 2, "+", YELLOW)
+    tiny(im, 24, 1, "MERRY", GREEN); tiny(im, 16, 8, "CHRISTMAS", WHITE)
+    return im
+
+EGG = [".##.", "####", "wwww", "####", ".##."]
+@scene("arcade", "easter", 24, 90)
+def easter(i):
+    """Endless runner, collecting eggs."""
+    im, d = canvas()
+    tiny(im, 3, 0, "HAPPY EASTER", YELLOW)
+    d.line((0, 15, 51, 15), fill=GRASS)
+    for x in range(0, 60, 6):
+        if 0 <= x - i % 6 < 52: im.putpixel((x - i % 6, 15), GREEN)
+    for k, c in enumerate((PINK, CYAN, ORANGE, PURPLE)):
+        x = (12 + k * 12 - i * 2) % 48 + 8       # each egg is gone once it reaches the robot
+        if x > 9: bitmap(im, x, 10, EGG, {"#": c, "w": WHITE})
+    if i % 6 < 2: im.putpixel((11, 8), YELLOW); im.putpixel((12, 7), YELLOW)
+    bitmap(im, 1, 7, BOT[i // 2 % 2], PAL)
+    return im
+
+TURKEY = [["r.o.y....", "oryro.bb.", "yroryobkb", "orbbbbbyy", ".bbbbbbr.", "..bbbb...", "..y..y..."],
+          ["r.o.y....", "oryro.bb.", "yroryobkb", "orbbbbbyy", ".bbbbbbr.", "..bbbb...", "...yy...."]]
+@scene("arcade", "thanksgiving", 24, 90)
+def thanksgiving(i):
+    """The turkey is getting away."""
+    im, d = canvas()
+    tiny(im, 3, 0, "THANKSGIVING", ORANGE)
+    d.line((0, 15, 51, 15), fill=GRASS)
+    x = round(i * 78 / 24) - 12
+    pal = {**PAL, "b": (170, 95, 40)}
+    bitmap(im, x, 8 - (i % 4 == 0), TURKEY[i // 2 % 2], pal)
+    bitmap(im, x - 14, 7, BOT[i // 2 % 2], PAL)
+    return im
+
+GHOST = ["..wwwww..", ".wwwwwww.", "wwkkwkkww", "wwkkwkkww", "wwwwwwwww", "wwwwkwwww", "wwwwwwwww", "wwwwwwwww"]
+@scene("arcade", "halloween", 16, 130)
+def halloween(i):
+    """A ghost that only wants to say hello."""
+    im, d = canvas()
+    y = (2, 2, 3, 4, 4, 4, 3, 2)[i // 2 % 8]
+    body = (205, 190, 255)
+    bitmap(im, 1, y, GHOST, {"w": body, "k": (40, 0, 70)})
+    bitmap(im, 1, y + 8, ["ww.www.ww", "w...w...w"] if i // 2 % 2 else ["www.w.www", ".w.....w."], {"w": body})
+    text(im, 25 + (i % 8 == 0), 0, "BOO!", ORANGE); tiny(im, 16, 10, "HALLOWEEN", (190, 110, 255))
+    return im

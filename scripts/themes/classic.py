@@ -101,3 +101,49 @@ def coffee(i):
             im.putpixel((x + ((i // 2 + y + k) % 4 < 2), 4 - y), (150, 150, 160))
     lines(im, "BREAK", "TIME", mugc, WHITE)
     return im
+
+@scene("classic", "christmas", 8, 220)
+def christmas(i):
+    im, d = canvas()
+    for top, half in ((2, 3), (5, 5), (8, 6)):
+        for r in range(4):
+            w = round(half * (r + 1) / 4); d.line((6 - w, top + r, 6 + w, top + r), fill=(20, 150, 50))
+    d.rectangle((5, 12, 7, 14), fill=(120, 65, 20))
+    d.line((5, 1, 7, 1), fill=YELLOW); d.line((6, 0, 6, 2), fill=YELLOW)
+    for k, p in enumerate(((6, 4), (4, 7), (8, 6), (2, 11), (6, 10), (10, 11), (8, 9))):
+        im.putpixel(p, (RED, YELLOW, BLUE, PINK)[(k + i // 2) % 4])
+    lines(im, "MERRY", "XMAS!", GREEN, WHITE)
+    return im
+
+@scene("classic", "easter", 8, 180)
+def easter(i):
+    im, d = canvas()
+    lean = (0, 1, 1, 0, 0, -1, -1, 0)[i]               # the egg rocks from its base
+    for y, half in enumerate((1, 3, 4, 4, 5, 5, 6, 6, 6, 6, 5, 4, 2)):
+        x = 7 + (lean if y < 6 else 0)
+        c = YELLOW if y in (4, 5) else BLUE if y in (8, 9) else PINK
+        d.line((x - half, y + 2, x + half - 1, y + 2), fill=c)
+        if y == 8:
+            for k in range(x - half, x + half, 3): im.putpixel((k, y + 2), WHITE)
+    lines(im, "HAPPY", "EASTER", WHITE, YELLOW)
+    return im
+
+TURKEY = ["....o.r.o....", ".y..orrro..y.", ".yy.orrro.yy.", "..yyorrroyy..", "r..yohhhoy..r", "rr.ohhhhho.rr", ".rrohkhkhorr.", "..rrhhyhhrr..",
+          "...bbhyhbb...", "..bbbbrbbbb..", "..bbbbrbbbb..", "..bbbbbbbbb..", "...bbbbbbb...", "....y...y....", "...yy...yy..."]
+@scene("classic", "thanksgiving", 9, 200)
+def thanksgiving(i):
+    im, d = canvas()
+    tail = (RED, ORANGE, YELLOW)                       # colours ripple through the tail
+    bitmap(im, 0, 1, TURKEY, {"h": (225, 150, 90), "b": (130, 60, 20), "k": (0, 0, 0)} | {c: tail[(k + i // 3) % 3] for k, c in enumerate("ro")} | {"y": YELLOW})
+    lines(im, "THANKS", "GIVING", ORANGE, WHITE)
+    return im
+
+@scene("classic", "halloween", 8, 140)
+def halloween(i):
+    im, d = canvas()
+    glow = shade((255, 240, 90), (.9, .7, 1, .6, .8, 1, .65, .75)[i])
+    d.ellipse((0, 3, 13, 15), fill=(200, 65, 0))
+    d.rectangle((6, 0, 7, 3), fill=(40, 150, 50))
+    bitmap(im, 2, 6, ["..#....#..", ".###..###.", "..........", "#........#", "##.#..#.##", ".########.", "..##..##.."], {"#": glow})
+    lines(im, "HALLO", "WEEN!", ORANGE, (190, 110, 255))
+    return im

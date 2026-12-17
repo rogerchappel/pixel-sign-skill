@@ -133,3 +133,60 @@ def coffee(i):
             im.putpixel((x + wave, 5 - y), shade((170, 150, 130), 1 - y * .15))
     text(im, 20, 0, "COFFEE", AMBER); text(im, 23, 9, "BREAK", CREAM)
     return im
+
+@scene("vintage", "christmas", 12, 200)
+def christmas(i):
+    """A string of big old glass bulbs, taking turns."""
+    im, d = canvas()
+    for x in range(W): im.putpixel((x, round(1 - math.cos(x / 13 * 2 * math.pi))), (30, 80, 35))
+    for k in range(8):
+        x = 1 + k * 7
+        y = round(1 - math.cos((x + .5) / 13 * 2 * math.pi)) + 1
+        c = ((255, 60, 30), AMBER, (60, 190, 80), (70, 130, 255))[k % 4]
+        c = c if (k + i // 3) % 4 else shade(c, .3)
+        d.point((x, y), fill=BRASS); d.rectangle((x - 1, y + 1, x + 1, y + 2), fill=c); d.point((x, y + 3), fill=c)
+    text(im, 0, 9, "MERRY XMAS", CREAM)
+    return im
+
+HARE = ["..##..##..", "..##..##..", "..#p..#p..", "..#p..#p..", "..######..", ".########.", ".#k####k#.", ".###pp###.", "..######.."]
+@scene("vintage", "easter", 12, 130)
+def easter(i):
+    """Tin rabbit bobbing on its spring in a painted egg."""
+    im, d = canvas()
+    y = (4, 2, 1, 0, 0, 0, 0, 1, 2, 4, 5, 5)[i]
+    bitmap(im, 2, y, HARE, {"#": CREAM, "p": (255, 110, 120), "k": BROWN})
+    for k in range(y + 9, 12): d.line((5 + k % 2, k, 7 + k % 2, k), fill=BRASS)
+    for k in range(12): im.putpixel((1 + k, 10 + k % 2), (60, 150, 170))      # cracked shell
+    d.rectangle((1, 12, 12, 13), fill=(60, 150, 170)); d.line((1, 12, 12, 12), fill=AMBER)
+    d.line((2, 14, 11, 14), fill=(60, 150, 170)); d.line((4, 15, 9, 15), fill=(60, 150, 170))
+    lines(im, "HAPPY", "EASTER", AMBER, CREAM)
+    return im
+
+@scene("vintage", "thanksgiving", 16, 140)
+def thanksgiving(i):
+    """Pie cooling on the windowsill."""
+    im, d = canvas()
+    d.polygon([(1, 8), (4, 6), (11, 6), (14, 8)], fill=(215, 130, 45))
+    for x in (4, 7, 10): d.line((x, 7, x + 1, 7), fill=(120, 45, 10))       # slits in the crust
+    for x in range(0, 16): im.putpixel((x, 8 + x % 2), CREAM)
+    d.polygon([(1, 10), (14, 10), (12, 13), (3, 13)], fill=(150, 160, 170))
+    d.line((0, 14, 16, 14), fill=BRASS); d.line((0, 15, 16, 15), fill=BROWN)
+    for k, x in enumerate((4, 10)):
+        for y in range(5):
+            wave = round(math.sin(i / 16 * 2 * math.pi + y * 1.1 + k * 2))
+            im.putpixel((x + wave, 4 - y), shade((170, 150, 130), 1 - y * .17))
+    text(im, 24, 0, "GIVE", AMBER); text(im, 20, 9, "THANKS", CREAM)
+    return im
+
+BAT = [["#.....#", "##.#.##", ".#####.", "...#..."], ["...#...", ".#####.", "##.#.##", "#.....#"]]
+@scene("vintage", "halloween", 16, 130)
+def halloween(i):
+    """A bat crossing the full moon."""
+    im, d = canvas()
+    d.ellipse((0, 1, 12, 13), fill=(235, 190, 100))
+    for box in ((3, 4, 4, 5), (8, 3, 9, 3), (7, 9, 9, 10)): d.rectangle(box, fill=(200, 150, 70))
+    bitmap(im, i * 22 // 16 - 8, 5 + (i // 2 % 2), BAT[i // 2 % 2], {"#": (45, 10, 60)})
+    d.line((0, 15, 12, 15), fill=BROWN)
+    for x in (2, 6, 10): d.line((x, 13, x, 15), fill=BROWN)                 # fence
+    lines(im, "TRICK OR", "TREAT", AMBER, CREAM)
+    return im
