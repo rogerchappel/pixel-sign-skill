@@ -50,6 +50,8 @@ SOUNDS = {
     "working": (.1, [(.35, [("C7>C5", 1.2, N), ("-", .6, N), ("C7>C5", 1.2, N), ("-", .4, N)] + run("B5 E6", 1.3, S)), (.45, [("-", 3, Z), ("C5>C2", 3, Z)])]),
     # key picked up, lock turns, door opens
     "mummy-only": (.08, [(.4, run("E5 G5 B5 E6", 1, N) + [("-", 1, N)] + run("G5 -", .5, S) + [("C4>G4", 2, S), ("E5", 1, S), ("G5", 3, S)])]),
+    # two lazy notes down, coffee pouring, a contented pair up
+    "break": (.1, [(.4, run("G5 E5 C5", 1.4, T) + [("-", 4.4, T)] + run("E5 G5", 1.6, T)), (.13, [("-", 4.4, Z), ("A5>E6", 4, Z)])]),
     # hurry-up pulse climbing but not finishing
     "almost-playtime": (.085, [(.4, run("C5 - C5 - D5 - D5 - E5 - E5 - F5 G5 A5 B5", 1, S)), (.4, run("C3 - - - D3 - - - E3 - - - F3 - G3 -", 1, T))]),
     # level-complete fanfare
