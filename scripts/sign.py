@@ -11,6 +11,8 @@
   sign.py dial                     put arcade and vintage signs on the display's own dial
   sign.py dial station             choose the themes; "dial off" removes them
   sign.py sound off                mute the jingles (on, off, or a volume from 1 to 100)
+  sign.py message "HAPPY BIRTHDAY NAN"      your own words, drawn in the current theme
+  sign.py message "BACK AT 3" --save back  keep it, so "show back" works from now on
   sign.py text "BACK AT 3" --color "#FFD200"
   sign.py clear                    take the sign down
   sign.py hold                     stop the display cycling away from the sign
@@ -186,6 +188,30 @@ def text(a):
     display.show_text(ip, a.message, a.color); warn_if_cycling(ip)
     print("showing", a.message)
 
+def message(a):
+    if a.save:
+        if not re.fullmatch(r"[a-z0-9][a-z0-9-]*", a.save):
+            die("a sign's name can use small letters, numbers and dashes")
+        if any(os.path.exists(os.path.join(SIGNS, t, a.save + ".gif")) for t in themes()):
+            die(f"'{a.save}' is a built-in sign; pick another name")
+    signs(a.theme)                                   # rejects an unknown theme
+    try:
+        from message import message as draw
+    except ImportError:
+        die("message needs Pillow: pip install pillow. 'text' works without it")
+    if a.save:
+        os.makedirs(MINE, exist_ok=True)
+    path = os.path.join(MINE if a.save else tempfile.mkdtemp(), (a.save or "message") + ".gif")
+    try:
+        draw(a.message, a.theme or settings().get("theme", "arcade"), path)
+    except ValueError as e:
+        die(str(e))
+    if a.save:
+        print(f"saved; 'show {a.save}' puts it up again")
+    ip = address(a)
+    put_file(ip, path); warn_if_cycling(ip)
+    print("showing", a.message)
+
 def clear(a):
     display.clear(address(a)); print("cleared")
 
@@ -212,6 +238,8 @@ def main():
     s = sub.add_parser("dial"); s.add_argument("themes", nargs="*"); s.set_defaults(fn=dial)
     s = sub.add_parser("sound"); s.add_argument("level", nargs="?"); s.set_defaults(fn=sound)
     t = sub.add_parser("text"); t.add_argument("message"); t.add_argument("--color", default="#FFFFFF"); t.set_defaults(fn=text)
+    m = sub.add_parser("message"); m.add_argument("message"); m.add_argument("--theme")
+    m.add_argument("--save", metavar="NAME", help="keep it as a sign with this name"); m.set_defaults(fn=message)
     for n, fn in (("clear", clear), ("hold", hold), ("status", status)):
         sub.add_parser(n).set_defaults(fn=fn)
     a = p.parse_args(); a.fn(a)
